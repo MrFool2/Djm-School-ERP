@@ -5,6 +5,9 @@ import {
 } from "firebase/auth";
 import { auth } from "../firebase";
 import "../css/Login.css";
+import { fetchMe } from "../api";
+import { useAuth } from "../context/AuthContext";
+import { Navigate } from "react-router-dom";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -14,6 +17,9 @@ function Login() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
 
+  const { profile } = useAuth();
+  // ...after all your useState lines:
+  
   async function handleSubmit(event) {
     event.preventDefault();
     setMessage("");
@@ -22,10 +28,11 @@ function Login() {
 
     try {
       await signInWithEmailAndPassword(auth, email.trim(), password);
+      await fetchMe();
       setMessage("Signed in successfully.");
       setMessageType("success");
     } catch (error) {
-      setMessage(getAuthErrorMessage(error.code));
+      setMessage(error.code ? getAuthErrorMessage(error.code) : error.message);
       setMessageType("error");
     } finally {
       setIsLoading(false);
@@ -41,7 +48,7 @@ function Login() {
       setMessageType("error");
       return;
     }
-
+    
     try {
       await sendPasswordResetEmail(auth, email.trim());
       setMessage("If an account exists for that email, a reset link has been sent.");
@@ -50,6 +57,9 @@ function Login() {
       setMessage(getAuthErrorMessage(error.code));
       setMessageType("error");
     }
+  }
+  if (profile) {
+    return <Navigate to="/dashboard" replace />;
   }
 
   return (

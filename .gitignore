@@ -1,2 +1,4 @@
 venv
+**/.env
+!.env.example
 backend/djm-global-academy-firebase-adminsdk-fbsvc-9af4336b68.json

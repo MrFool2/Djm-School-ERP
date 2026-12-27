@@ -1,0 +1,86 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+body { margin: 0; }
+
+.erp {
+  --bg: #0a0a0a; --side: #111; --card: #121212; --soft: #202020; --line: #232323;
+  --text: #f5f5f5; --muted: #9a9a9a; --accent: #9b37ff; --accent-soft: #221530;
+  display: flex; min-height: 100vh; background: var(--side); color: var(--text);
+  font: 14px/1.5 Poppins, system-ui, sans-serif; color-scheme: dark;
+}
+.erp.light {
+  --bg: #fff; --side: #f4f4f5; --card: #fff; --soft: #ececee; --line: #e2e2e5;
+  --text: #18181b; --muted: #66666e; --accent: #7c22d6; --accent-soft: #f1e6fd;
+  color-scheme: light;
+}
+.erp *, .erp *::before, .erp *::after { box-sizing: border-box; }
+.erp p, .erp h1, .erp h2, .erp ul { margin: 0; padding: 0; }
+.erp ul { list-style: none; }
+.erp button, .erp input, .erp select { font: inherit; color: inherit; }
+.erp button { cursor: pointer; background: none; border: 0; }
+.erp :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+
+.sidebar {
+  display: none; flex-direction: column; width: 240px; flex-shrink: 0;
+  height: 100vh; position: sticky; top: 0; padding: 16px 8px;
+}
+.sidebar-open .sidebar { display: flex; }
+.brand { display: flex; gap: 10px; align-items: center; padding: 0 6px 18px; }
+.brand strong { display: block; font-size: 13px; }
+.brand small { display: block; color: var(--muted); font-size: 11px; text-transform: capitalize; }
+.brand-logo, .avatar {
+  display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0;
+  background: var(--accent); color: #fff; font-size: 11px; font-weight: 600;
+}
+.brand-logo { border-radius: 8px; }
+.avatar { border-radius: 50%; }
+.nav { flex: 1; overflow-y: auto; }
+.nav-title { padding: 14px 10px 6px !important; font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--muted); }
+.erp .nav-link {
+  display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px 12px;
+  border-radius: 8px; color: var(--text); text-decoration: none; text-align: left;
+}
+.erp .nav-link:hover, .erp .nav-link.active { background: var(--soft); }
+
+.main {
+  flex: 1; min-width: 0; background: var(--bg); margin-top: 8px;
+  border: 1px solid var(--line); border-radius: 14px 0 0 0;
+}
+.topbar {
+  display: flex; align-items: center; gap: 12px; padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.topbar-title { font-weight: 500; margin-right: auto; }
+.erp .icon-button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; }
+.erp .icon-button:hover { background: var(--soft); }
+.search {
+  position: relative; display: flex; align-items: center; gap: 8px; width: 240px;
+  margin: 0; padding: 4px 10px; background: var(--soft); border-radius: 8px;
+}
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; }
+.search kbd { font-size: 10px; color: var(--muted); }
+.search-results {
+  position: absolute; top: 110%; left: 0; right: 0; z-index: 5; background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px;
+}
+.search-results li.muted { padding: 8px 12px; }
+.search-results button { width: 100%; text-align: left; padding: 8px 12px; }
+.search-results button:hover { background: var(--soft); }
+
+.content { padding: 24px; }
+.content h1 { font-size: 24px; }
+.subtitle { margin-bottom: 24px !important; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.pill { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; }
+.erp .backdrop { display: none; }
+
+@media (max-width: 860px) {
+  .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 20; background: var(--side); }
+  .sidebar-open .backdrop { display: block; position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.6); }
+  .main { margin-top: 0; border: 0; border-radius: 0; }
+  .topbar { flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
+  .search { order: 1; width: 100%; }
+  .search kbd { display: none; }
+  .content { padding: 16px; }
+}

@@ -1,0 +1,29 @@
+.tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 20px; background: var(--soft); border-radius: 10px; }
+.erp .tabs button { padding: 5px 14px; border-radius: 7px; }
+.erp .tabs button[aria-pressed="true"] { background: var(--bg); }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.erp .control { padding: 6px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.erp .bulk { padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; }
+.erp .save { margin-left: auto; padding: 7px 14px; border-radius: 8px; background: var(--accent); color: #fff; }
+.erp .save:disabled { opacity: .5; cursor: not-allowed; }
+.summary { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+
+.row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row-head { font-size: 12px; font-weight: 500; }
+.choices { display: flex; gap: 4px; }
+.erp .choice { width: 34px; height: 34px; border-radius: 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.erp .choice:hover { background: var(--soft); }
+.empty { padding: 18px; }
+
+/* One colour per status, reused by bulk buttons, pills and choices */
+.status-P { --status: #16a36a; }
+.status-A { --status: #e5484d; }
+.status-L { --status: #d9771a; }
+.status-H { --status: #3b7ddd; }
+.status-OL { --status: #9b5cf6; }
+.erp .bulk[class*="status-"], .erp .pill[class*="status-"], .erp .choice[aria-pressed="true"] {
+  color: var(--status);
+}
+.erp .choice[aria-pressed="true"] { background: color-mix(in srgb, var(--status) 18%, transparent); }

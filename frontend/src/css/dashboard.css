@@ -1,0 +1,22 @@
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat-card { display: flex; justify-content: space-between; align-items: flex-start; padding: 18px; }
+.stat-card strong { display: block; font-size: 24px; }
+.stat-card small { display: block; font-size: 12px; }
+.stat-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.erp .card h2 { font-size: 16px; padding: 18px; border-bottom: 1px solid var(--line); }
+.list li { display: flex; gap: 12px; padding: 11px 18px; border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: 0; }
+.list small { display: flex; align-items: center; gap: 4px; }
+.list-icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--soft); flex-shrink: 0; }
+.list .event { justify-content: space-between; align-items: center; flex-wrap: wrap; }
+
+.erp .bar-chart { display: flex; gap: 8px; padding: 18px; }
+.bar-chart li { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; }
+.bar-track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 140px; }
+.bar { width: 60%; max-width: 34px; background: var(--accent); border-radius: 6px 6px 0 0; }
+
+@media (max-width: 1000px) {
+  .panels { grid-template-columns: minmax(0, 1fr); }
+}
